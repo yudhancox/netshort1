@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Dasar -->
+    <title>NetShort API Documentation</title>
+    <meta name="description" content="Dokumentasi NetShort API. Streaming Drama Pendek tanpa iklan dengan mudah dan cepat.">
+    <meta name="keywords" content="NetShort API, API Drama, Streaming Drama API, Drama Terbaru, Trending Drama, Sansekai, API Documentation, API Dracin, API DRama China, API NetShort, NetShort Github, NetShort API, NetShort API Github">
+    <meta name="author" content="Sansekai">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://netshort.sansekai.my.id/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://netshort.sansekai.my.id/">
+    <meta property="og:title" content="NetShort API Documentation">
+    <meta property="og:description" content="Dapatkan akses API untuk data drama terbaru, trending, pencarian drama dan link streaming semua episode.">
+    <meta property="og:image" content="https://fastly.jsdelivr.net/npm/swagger-ui-dist@5/favicon-32x32.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://netshort.sansekai.my.id/">
+    <meta property="twitter:title" content="NetShort API">
+    <meta property="twitter:description" content="Dapatkan akses API untuk data drama terbaru, trending, pencarian drama dan link streaming semua episode.">
+    <meta property="twitter:image" content="https://fastly.jsdelivr.net/npm/swagger-ui-dist@5/favicon-32x32.png">
+
+    <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css" />
+    <link rel="shortcut icon" href="https://fastly.jsdelivr.net/npm/swagger-ui-dist@5/favicon-32x32.png" />
+    
+    <style>
+        html {
+            box-sizing: border-box;
+            overflow: -moz-scrollbars-vertical;
+            overflow-y: scroll;
+        }
+
+        *, *:before, *:after {
+            box-sizing: inherit;
+        }
+
+        body {
+            margin: 0;
+            background: #fafafa;
+        }
+
+        /* Kustomisasi sedikit agar lebih modern */
+        .swagger-ui .topbar {
+            background-color: #0f172a;
+        }
+    </style>
+</head>
+<body>
+    <div id="swagger-ui"></div>
+
+    <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js" charset="UTF-8"></script>
+    <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-standalone-preset.js" charset="UTF-8"></script>
+    <script>
+        window.onload = function() {
+            // Konfigurasi Spesifikasi OpenAPI
+            const spec = {
+                openapi: "3.0.0",
+                info: {
+                    title: "NetShort API Documentation",
+                    description: "Selamat datang di dokumentasi NetShort API.<br>Anda tertarik untuk memiliki source code lengkap dari API ini? Silakan klik link pembelian: [Beli Source Code](http://lynk.id/sansekai/nqwz1z23nvp4).",
+                    version: "1.0.0",
+                },
+                servers: [
+                    {
+                        url: "https://netshort.sansekai.my.id/api",
+                        description: "Production Server"
+                    },
+                    {
+                        url: "http://localhost:4000/api",
+                        description: "Local Server"
+                    }
+                ],
+                paths: {
+                    "/netshort/theaters": {
+                        get: {
+                            tags: ["NetShort"],
+                            summary: "Halaman Theater",
+                            description: "Mengambil daftar drama di halaman theater.",
+                            responses: {
+                                200: { description: "Berhasil mengambil data" }
+                            }
+                        }
+                    },
+                    "/netshort/foryou": {
+                        get: {
+                            tags: ["NetShort"],
+                            summary: "For You (Untukmu)",
+                            description: "Mengambil daftar drama rekomendasi untuk pengguna.",
+                            parameters: [
+                                {
+                                    name: "page",
+                                    in: "query",
+                                    required: false,
+                                    description: "Nomor halaman.",
+                                    schema: { type: "integer" }
+                                }
+                            ],
+                            responses: {
+                                200: { description: "Berhasil mengambil data" }
+                            }
+                        }
+                    },
+                    "/netshort/search": {
+                        get: {
+                            tags: ["NetShort"],
+                            summary: "Cari Drama",
+                            description: "Mengambil daftar drama yang cocok dengan query pencarian.",
+                            parameters: [
+                                {
+                                    name: "query",
+                                    in: "query",
+                                    required: true,
+                                    description: "Kata kunci pencarian (contoh: pewaris)",
+                                    schema: { type: "string" }
+                                }
+                            ],
+                            responses: {
+                                200: { description: "Berhasil mengambil data" }
+                            }   
+                        }
+                    },
+                    "/netshort/allepisode": {
+                        get: {
+                            tags: ["NetShort"],
+                            summary: "Semua Episode Drama",
+                            description: "Mengambil daftar semua episode drama.",
+                            parameters: [
+                                {
+                                    name: "shortPlayId",
+                                    in: "query",
+                                    required: true,
+                                    description: "ID unik drama (contoh: 1894598206267256834)",
+                                    schema: { type: "string" }
+                                }
+                            ],
+                            responses: {
+                                200: { description: "Berhasil mengambil data" }
+                            }
+                        }
+                    }
+                }
+            };
+
+            // Inisialisasi Swagger UI
+            const ui = SwaggerUIBundle({
+                spec: spec,
+                dom_id: '#swagger-ui',
+                deepLinking: true,
+                presets: [
+                    SwaggerUIBundle.presets.apis,
+                    SwaggerUIStandalonePreset
+                ],
+                plugins: [
+                    SwaggerUIBundle.plugins.DownloadUrl
+                ],
+                layout: "BaseLayout",
+                defaultModelsExpandDepth: -1
+            });
+
+            window.ui = ui;
+        };
+    </script>
+</body>
+</html>
